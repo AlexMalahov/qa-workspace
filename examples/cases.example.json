@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Получение справочника типов транзакций с валидным ключом",
+    "prereq": "Сервис scenes-equipments доступен (api-scenes-equipments.iwater-crm.online). Есть валидный сервисный ключ.",
+    "steps": "Проверка: получение справочника с валидным ключом\n1. Отправить GET https://api-scenes-equipments.iwater-crm.online/latest/subscription/get_transactions_type\n2. В заголовке передать api_key: <сервисный ключ>\n3. Проверить код, Content-Type и тело ответа",
+    "exp": "200; Content-Type: application/json; массив типов транзакций непустой",
+    "fact": "200; Content-Type: application/json; 7 записей",
+    "status": "Пройдено",
+    "prio": "Критичный",
+    "note": ""
+  },
+  {
+    "title": "Паритет префиксов /v1 и /latest",
+    "prereq": "Сервис scenes-equipments доступен (api-scenes-equipments.iwater-crm.online). Есть валидный сервисный ключ.",
+    "steps": "Проверка: одинаковый ответ по обоим префиксам\n1. Выполнить запрос по /latest/subscription/get_transactions_type с заголовком api_key\n2. Выполнить тот же запрос по /v1/subscription/get_transactions_type\n3. Сравнить коды и тела ответов",
+    "exp": "Коды и тела ответов идентичны",
+    "fact": "Оба 200; тела побайтово совпадают",
+    "status": "Пройдено",
+    "prio": "Средний",
+    "note": ""
+  },
+  {
+    "title": "Запрос без префикса версии",
+    "prereq": "Сервис scenes-equipments доступен (api-scenes-equipments.iwater-crm.online). Есть валидный сервисный ключ.",
+    "steps": "1. Отправить GET /subscription/get_transactions_type (без /latest и /v1) с заголовком api_key",
+    "exp": "404 Not Found — маршрут без префикса не обслуживается",
+    "fact": "404, тело {\"detail\":\"Not Found\"}",
+    "status": "Пройдено",
+    "prio": "Средний",
+    "note": "Штатное поведение роутинга сервиса"
+  }
+]

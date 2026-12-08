@@ -1,0 +1,8 @@
+sa.json
+.jwt
+_fill.out
+_fill.err
+tmp/
+*.log
+.DS_Store
+Thumbs.db
